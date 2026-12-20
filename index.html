@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f8" />
+    <meta name="description" content="MSC turns a goal into a clear, reviewable intent and a portable prompt." />
+    <title>MSC Studio — Minimum Sufficient Computation</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to task workspace</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#projects" data-route="projects" aria-label="MSC Studio home">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-copy"><strong>msc</strong><small>studio</small></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-icon" aria-hidden="true">L</span>
+          <span class="workspace-copy"><strong>Local workspace</strong><small>On this device</small></span>
+        </div>
+
+        <nav class="primary-nav" aria-label="Workspace">
+          <button class="nav-link active" type="button" data-route="projects" aria-current="page">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2.5"/><path d="M6 7h8M6 10h8M6 13h4"/></svg><span>Projects</span>
+          </button>
+          <button class="nav-link" type="button" data-route="memory">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V5A1.5 1.5 0 0 1 5 3.5Z"/><path d="M7 7h6M7 10h6M7 13h3"/></svg><span>Memory</span>
+          </button>
+          <button class="nav-link" type="button" data-route="history">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.8a6.5 6.5 0 1 0 2-4.7L3.5 7"/><path d="M3.5 3.8V7h3.2M10 6v4l2.5 1.5"/></svg><span>History</span>
+          </button>
+          <button class="nav-link mobile-settings-link" type="button" data-route="settings">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="8" cy="15" r="2"/></svg><span>Settings</span>
+          </button>
+        </nav>
+
+        <details class="project-browser" open>
+          <summary>Projects &amp; tasks <span aria-hidden="true">⌄</span></summary>
+          <div class="section-label project-label"><span>Your projects</span><button class="icon-button small" type="button" aria-label="Add project" title="Add project">+</button></div>
+          <div id="project-list" class="project-list" aria-label="Projects">
+            <button type="button" class="project-item selected"><span class="project-dot"></span><span>Untitled project</span><span class="project-count">1</span></button>
+          </div>
+          <div class="section-label task-label"><span>Tasks</span></div>
+          <div id="task-list" class="task-list" aria-label="Tasks in this project"></div>
+        </details>
+
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">◈</span>
+          <span><strong>Local by default</strong><small>Your drafts stay on this device.</small></span>
+        </div>
+        <button class="nav-link settings-link" type="button" data-route="settings">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.7"/><path d="m10 2.5.7 1.7 1.8.7 1.7-.6 1.2 1.2-.6 1.7.7 1.8 1.7.7v1.7l-1.7.7-.7 1.8.6 1.7-1.2 1.2-1.7-.6-1.8.7-.7 1.7H8.3l-.7-1.7-1.8-.7-1.7.6-1.2-1.2.6-1.7-.7-1.8-1.7-.7V9.2l1.7-.7.7-1.8-.6-1.7 1.2-1.2 1.7.6 1.8-.7.7-1.7z" transform="translate(1.6 0) scale(.84)"/></svg><span>Settings</span>
+        </button>
+        <div class="sidebar-footer"><span class="status-dot"></span><span>Local mode</span><span class="version">0.1 beta</span></div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Projects</span><span class="crumb-slash">/</span><strong id="active-project-name">Untitled project</strong></div>
+          <div class="topbar-actions">
+            <span class="local-badge"><span class="status-dot"></span>Saved locally</span>
+            <span class="avatar-button" aria-hidden="true">L</span>
+          </div>
+        </header>
+
+        <div class="workspace-layout">
+          <main class="main-content" id="main-content" tabindex="-1">
+            <section id="project-view" class="route-view" data-view="projects" aria-labelledby="page-title">
+              <div class="page-intro">
+                <div class="eyebrow"><span class="eyebrow-line"></span>INTENT WORKSPACE</div>
+                <div class="page-heading-row"><div><h1 id="page-title">Make the work clear.</h1><p class="page-subtitle">Shape your goal into an intent you can trust, then take it anywhere.</p></div><button class="text-button" type="button" id="new-task"><span aria-hidden="true">+</span> New task</button></div>
+              </div>
+
+              <div class="stepper" aria-label="Task workflow">
+                <div class="step"><span class="step-number">01</span><span>Describe</span></div><span class="step-connector"></span>
+                <div class="step"><span class="step-number">02</span><span>Review intent</span></div><span class="step-connector"></span>
+                <div class="step"><span class="step-number">03</span><span>Compile</span></div>
+              </div>
+
+              <form id="intent-form" class="intent-form">
+                <div class="form-section">
+                  <div class="section-heading"><div><span class="section-kicker">START WITH THE OUTCOME</span><h2>What are you working on?</h2></div><span class="required-note"><span class="required-star">*</span> Required</span></div>
+                  <div class="field-group">
+                    <label for="task-title">Task name <span class="field-optional">Optional</span></label>
+                    <input id="task-title" name="title" type="text" maxlength="120" placeholder="e.g. Launch my portfolio site" autocomplete="off" />
+                  </div>
+                  <div class="field-group goal-field">
+                    <label for="task-goal">Describe what you need <span class="required-star" aria-hidden="true">*</span></label>
+                    <textarea id="task-goal" name="goal" rows="5" maxlength="20000" required aria-describedby="goal-help" placeholder="Tell us what you want to achieve. Include anything that must be true, things to avoid, or details that could change the result."></textarea>
+                    <div class="input-footer"><span id="goal-help">Write naturally. Your original wording is preserved.</span><span id="goal-counter">0 / 20,000</span></div>
+                  </div>
+                  <div class="field-grid">
+                    <div class="field-group"><label for="task-use-case">Kind of work <span class="field-optional">Optional</span></label><select id="task-use-case" name="use_case"><option value="general">General task</option><option value="building">Building a product</option><option value="coding">Coding</option><option value="research">Research</option><option value="data">Data &amp; analytics</option><option value="creative">Creative work</option><option value="automation">Automation</option><option value="custom">Something else</option></select></div>
+                    <div class="field-group"><label for="task-audience">Who is it for? <span class="field-optional">Optional</span></label><input id="task-audience" name="audience" type="text" maxlength="4000" placeholder="e.g. Potential clients" /></div>
+                  </div>
+                  <div class="field-grid">
+                    <div class="field-group"><label for="task-deliverable">What should the result include? <span class="required-star" aria-hidden="true">*</span></label><input id="task-deliverable" name="deliverable" type="text" maxlength="10000" required placeholder="e.g. A responsive one-page site" /></div>
+                    <div class="field-group"><label for="task-constraints">Must do or avoid <span class="field-optional">Optional</span></label><input id="task-constraints" name="constraints" type="text" maxlength="20000" placeholder="e.g. Keep the current brand colors" /></div>
+                  </div>
+                </div>
+
+                <div class="form-section context-section">
+                  <div class="section-heading compact-heading"><div><span class="section-kicker">OPTIONAL CONTEXT</span><h2>Bring the details that matter.</h2></div><span class="context-chip"><span aria-hidden="true">⌁</span> Project only</span></div>
+                  <div class="field-group"><label for="task-context">Notes or reference material <span class="field-optional">Optional</span></label><textarea id="task-context" name="context" rows="3" maxlength="1000000" placeholder="Paste relevant details, decisions, or source text. This stays in the local project context."></textarea><p class="field-help">Content you add here is treated as reference data. Review it before including it in a compiled prompt.</p></div>
+                </div>
+
+                <div id="clarification-area" class="clarification-area" aria-live="polite">
+                  <div class="clarification-icon" aria-hidden="true">?</div><div><strong>We’ll flag important gaps.</strong><p>If an unanswered detail could materially change the result, you’ll get a focused question before compiling.</p></div>
+                </div>
+
+                <div class="form-actions"><p class="save-hint"><span class="save-icon" aria-hidden="true">✓</span> Drafts are saved on this device</p><div class="action-buttons"><button type="button" class="button button-secondary" id="save-draft">Save draft</button><a class="button button-review" href="#requirements-heading">Review requirements <span aria-hidden="true">↓</span></a></div></div>
+              </form>
+
+              <section class="review-panel" aria-labelledby="requirements-heading">
+                <div class="review-heading"><div><span class="section-kicker">INTENT CHECK</span><h2 id="requirements-heading">Requirements to protect</h2></div><span class="count-pill" id="requirement-count">0</span></div>
+                <p class="review-description">Review the exact wording below. Confirm it before compiling your portable brief.</p>
+                <ul id="requirements-list" class="requirements-list"><li class="empty-requirements"><span class="empty-check">✓</span><span>Add your task details to review the requirements MSC should preserve.</span></li></ul>
+                <label id="review-confirmation" class="review-confirmation"><input id="reviewed-protected" type="checkbox"><span>I reviewed the original request and protected requirements above.</span></label>
+                <div class="review-actions"><span>Compile only. You choose where to use the result.</span><button type="button" class="button button-primary" id="compile-button">Compile brief <span aria-hidden="true">→</span></button></div>
+              </section>
+
+              <section class="compile-panel" aria-labelledby="compile-heading">
+                <div class="compile-panel-heading"><div><span class="section-kicker">READY WHEN YOU ARE</span><h2 id="compile-heading">Portable by design.</h2><p>Compile a clear prompt and a structured contract, ready to use in your AI tool.</p></div><span class="format-mark" aria-hidden="true">{ }</span></div>
+                <div class="compile-toolbar"><div class="format-tabs" role="tablist" aria-label="Output format"><button type="button" class="format-tab active" role="tab" aria-selected="true" data-format="prompt">Prompt</button><button type="button" class="format-tab" role="tab" aria-selected="false" data-format="json">JSON contract</button></div><div class="compile-actions"><button class="icon-text-button" id="copy-button" type="button"><span aria-hidden="true">▢</span> Copy</button><button class="icon-text-button" id="download-button" type="button"><span aria-hidden="true">↓</span> Export</button></div></div>
+                <pre id="compile-output" class="compile-output" tabindex="0"><code>Your compiled intent will appear here after review.</code></pre>
+                <div id="receipt-area" class="receipt-area" aria-live="polite"><span class="receipt-symbol" aria-hidden="true">◉</span><span>Compile only · No model calls or external services</span><span class="receipt-separator">•</span><span>Usage unavailable · no tokenizer is connected</span></div>
+              </section>
+            </section>
+
+            <section id="memory-view" class="route-view alternate-view" data-view="memory" hidden aria-labelledby="memory-title"><div class="eyebrow"><span class="eyebrow-line"></span>LOCAL CONTEXT</div><h1 id="memory-title">Memory, with provenance.</h1><p class="page-subtitle">Save reviewed project notes with a source and version. Only selected notes are used in compilation.</p><div class="empty-state-card"><span class="empty-state-icon" aria-hidden="true">⌁</span><h2>Your local memory starts with you.</h2><p>Save reviewed notes to a project when you’re ready. You can inspect or revoke them at any time.</p><button type="button" class="button button-secondary" data-route="projects">Back to task</button></div></section>
+
+            <section id="history-view" class="route-view alternate-view" data-view="history" hidden aria-labelledby="history-title"><div class="eyebrow"><span class="eyebrow-line"></span>LOCAL RECORDS</div><h1 id="history-title">A clear trail of work.</h1><p class="page-subtitle">Reopen a compiled snapshot and see what was included, omitted, and checked.</p><div id="history-list" class="empty-state-card"><span class="empty-state-icon" aria-hidden="true">↺</span><h2>No compile receipts yet.</h2><p>After a successful compile, its local receipt will be available here.</p><button type="button" class="button button-secondary" data-route="projects">Create a task</button></div></section>
+
+            <section id="settings-view" class="route-view alternate-view" data-view="settings" hidden aria-labelledby="settings-title"><div class="eyebrow"><span class="eyebrow-line"></span>PREFERENCES</div><h1 id="settings-title">Your workspace, your rules.</h1><p class="page-subtitle">Set how MSC handles local drafts and compiled output.</p><div class="settings-card"><div class="settings-row"><div><strong>Storage</strong><p>Drafts, notes, and receipts are kept in this browser on this device.</p></div><span class="settings-value" id="storage-kind">Opening storage…</span></div><div class="settings-row"><div><strong>Current task policy</strong><p>Sets a response instruction in the brief. Every mode preserves the selected context and protected text.</p></div><select aria-label="Compile policy" id="compile-policy"><option value="AUTO">AUTO — balanced defaults</option><option value="ECO">ECO — concise output</option><option value="CTX">CTX — context emphasis</option><option value="MAX">MAX — detailed output</option></select></div><div class="settings-row"><div><strong>External services</strong><p>No provider is connected. Compiling prepares a prompt for you to use.</p></div><span class="settings-value muted">Not connected</span></div></div></section>
+          </main>
+
+          <aside class="inspector" aria-label="Task status and compile options">
+            <div class="inspector-header"><span class="inspector-title">At a glance</span><span class="inspector-local">LOCAL</span></div>
+            <div class="inspector-card status-card"><div class="card-label-row"><span class="card-label">TASK STATUS</span><span class="draft-pill"><span></span> Draft</span></div><h3>Ready to shape</h3><p>Start with the outcome. We’ll help surface details that matter.</p><div class="progress-track" aria-hidden="true"><span></span></div><div class="progress-caption"><span>Intent setup</span><span id="completion-label">0 of 3</span></div></div>
+            <div class="inspector-card policy-card"><div class="card-label-row"><span class="card-label">COMPILE POLICY</span><span class="policy-auto">AUTO</span></div><p class="policy-description">Keep every must-have. Use only the context this task needs.</p><p class="policy-caption">Compilation prepares a prompt; it does not execute the task.</p><button class="inline-link" type="button" data-route="settings">Change policy <span aria-hidden="true">→</span></button></div>
+            <div class="inspector-card integrity-card"><div class="integrity-icon" aria-hidden="true">✓</div><div><strong>Protected by design</strong><p>Confirmed must-do and must-not instructions are checked for exact preservation.</p></div></div>
+            <div class="inspector-note"><span aria-hidden="true">ⓘ</span><p>MSC prepares your intent. You choose where and when to use the compiled prompt.</p></div>
+            <div class="inspector-bottom"><span class="mini-lock" aria-hidden="true">◈</span><span>Nothing leaves this device in local mode.</span></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

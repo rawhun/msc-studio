@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "id": "mode-auto-demo",
+  "version": "0.1.0",
+  "name": "Offline adaptive compilation",
+  "author": "MSC contributors (example)",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "compatible_targets": [
+    "generic"
+  ],
+  "required_capabilities": [
+    "compile"
+  ],
+  "allowed_modes": [
+    "AUTO"
+  ],
+  "policy": {
+    "type": "declarative",
+    "priority": "adaptive",
+    "max_calls": 0,
+    "max_retries": 0
+  },
+  "benchmark_refs": [],
+  "description": "Illustrative local strategy; no performance claim."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "msc-local-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs --production",
+    "build": "node scripts/build.mjs",
+    "check": "npm test && npm run validate:fixtures && npm run validate:generated && npm run build",
+    "test": "node --test tests/*.test.js",
+    "validate:fixtures": "python3 scripts/validate_fixtures.py",
+    "validate:generated": "python3 scripts/verify_generated.py"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scenarios": 60,
+  "gate_cases": 16,
+  "policies": {
+    "always_ask": {
+      "questions": 60,
+      "mean_error": 0.0,
+      "mean_cost": 0.9,
+      "mean_regret": 0.3516666666666667
+    },
+    "never_ask": {
+      "questions": 0,
+      "mean_error": 0.23,
+      "mean_cost": 1.9933333333333334,
+      "mean_regret": 1.445
+    },
+    "confidence_0.8": {
+      "questions": 24,
+      "mean_error": 0.07,
+      "mean_cost": 0.9666666666666667,
+      "mean_regret": 0.41833333333333333
+    },
+    "aare": {
+      "questions": 31,
+      "mean_error": 0.08333333333333333,
+      "mean_cost": 0.5483333333333333,
+      "mean_regret": 0.0
+    },
+    "aare_p_minus_0.10": {
+      "questions": 40,
+      "mean_error": 0.06583333333333333,
+      "mean_cost": 0.5741666666666667,
+      "mean_regret": 0.025833333333333333
+    },
+    "aare_p_plus_0.10": {
+      "questions": 20,
+      "mean_error": 0.11,
+      "mean_cost": 0.7016666666666667,
+      "mean_regret": 0.15333333333333332
+    }
+  }
+}

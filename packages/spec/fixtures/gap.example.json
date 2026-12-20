@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "gap_id": "G1",
+  "contract_id": "intent-portfolio",
+  "contract_revision": 1,
+  "kind": "intent",
+  "field": "task.audience",
+  "affected_requirement_ids": [],
+  "state": "needs_clarification",
+  "candidates": [
+    {
+      "id": "jobs",
+      "label": "Job recruiters",
+      "source": {
+        "kind": "system_default",
+        "ref": null,
+        "note": "Candidate, not confirmed."
+      }
+    },
+    {
+      "id": "clients",
+      "label": "Potential clients",
+      "source": {
+        "kind": "system_default",
+        "ref": null,
+        "note": "Candidate, not confirmed."
+      }
+    }
+  ],
+  "evidence_refs": [],
+  "impact": "high",
+  "blocking": true,
+  "uncertainty_score": 3,
+  "reversibility_score": 2,
+  "question": "Is this portfolio mainly for job applications or client acquisition?",
+  "decision": null,
+  "policy_version": "aare@0.1"
+}

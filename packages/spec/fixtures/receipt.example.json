@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1.0",
+  "id": "receipt-illustrative",
+  "kind": "compile",
+  "status": "incomplete",
+  "contract_id": "intent-demo",
+  "contract_revision": 1,
+  "contract_hash": "sha256:e5096a1ca85ab16e6c0af8214660ec2d7175d4e7716948476a060fb48f3a437c",
+  "target_profile_id": "generic",
+  "strategy_id": "mode-auto-demo",
+  "strategy_version": "0.1.0",
+  "tokenizer_id": null,
+  "included": [
+    {
+      "id": "mem-expense-schema",
+      "version": 1,
+      "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+    }
+  ],
+  "omitted": [],
+  "protected_hashes": {
+    "R1": "sha256:cd8fca6baeed97f2ef1ca5f3eb07a582c7711d1a6878f3128f832680d70d763c"
+  },
+  "usage": {
+    "input_tokens": {
+      "value": null,
+      "unit": "tokens",
+      "measurement": "unavailable",
+      "source": null
+    },
+    "output_tokens": {
+      "value": null,
+      "unit": "tokens",
+      "measurement": "unavailable",
+      "source": null
+    },
+    "optimizer_tokens": {
+      "value": null,
+      "unit": "tokens",
+      "measurement": "unavailable",
+      "source": null
+    },
+    "cached_tokens": {
+      "value": null,
+      "unit": "tokens",
+      "measurement": "unavailable",
+      "source": null
+    },
+    "cost_usd": {
+      "value": null,
+      "unit": "usd",
+      "measurement": "unavailable",
+      "source": null
+    },
+    "latency_ms": {
+      "value": null,
+      "unit": "ms",
+      "measurement": "unavailable",
+      "source": null
+    }
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "mandatory": true,
+      "validator": "schema_diff",
+      "status": "not_run",
+      "evidence_refs": [],
+      "observation": "Illustrative receipt only; no implementation or verification executed."
+    }
+  ],
+  "warnings": [
+    "Synthetic example. Not an observed compilation."
+  ],
+  "unresolved": [
+    "No runtime execution performed."
+  ],
+  "created_at": "2026-12-19T00:00:00Z"
+}

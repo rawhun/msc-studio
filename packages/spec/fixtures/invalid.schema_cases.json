@@ -1,0 +1,706 @@
+[
+  {
+    "id": "N01-must-unprotected",
+    "schema": "intent",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "intent-demo",
+      "revision": 1,
+      "project_id": "expense-demo",
+      "state": "confirmed",
+      "task": {
+        "use_case": "vibe_coding",
+        "user_need": "Build an expense tracker",
+        "concept": "Minimal responsive web application",
+        "brief": null,
+        "deliverable": "Working app with tests",
+        "audience": "Personal use",
+        "accuracy_type": [
+          "functional",
+          "technical",
+          "numerical"
+        ],
+        "original_input": "Build an expense tracker. Do not alter the existing database schema. Use a minimalist layout."
+      },
+      "requirements": [
+        {
+          "id": "R1",
+          "kind": "must",
+          "protected": false,
+          "text": "Do not alter the existing database schema.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        },
+        {
+          "id": "R2",
+          "kind": "should",
+          "protected": false,
+          "text": "Use a minimalist layout.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        }
+      ],
+      "context": {
+        "scopes": [
+          "project:expense-demo"
+        ],
+        "required_refs": [
+          {
+            "id": "mem-expense-schema",
+            "version": 1,
+            "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+          }
+        ],
+        "optional_refs": []
+      },
+      "ambiguity": {
+        "policy": "adaptive",
+        "decision_refs": [],
+        "blocking_gap_ids": [],
+        "max_questions": 3
+      },
+      "optimization": {
+        "mode": "AUTO",
+        "quality_floor": null,
+        "context_budget_tokens": 4096,
+        "reserved_output_tokens": null
+      },
+      "execution": {
+        "mode": "compile_only",
+        "autonomy": "A0",
+        "allow_tools": [],
+        "max_cost_usd": 0,
+        "max_calls": 0,
+        "max_retries": 0,
+        "max_time_ms": 0
+      },
+      "acceptance": [
+        {
+          "id": "A1",
+          "requirement_refs": [
+            "R1"
+          ],
+          "mandatory": true,
+          "validator": "schema_diff",
+          "expected": "Database schema unchanged from authorized snapshot."
+        }
+      ],
+      "output": {
+        "format": "model_optimized",
+        "target_profile_id": "generic",
+        "language": "en",
+        "json_export": true
+      }
+    }
+  },
+  {
+    "id": "N02-compile-with-call",
+    "schema": "intent",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "intent-demo",
+      "revision": 1,
+      "project_id": "expense-demo",
+      "state": "confirmed",
+      "task": {
+        "use_case": "vibe_coding",
+        "user_need": "Build an expense tracker",
+        "concept": "Minimal responsive web application",
+        "brief": null,
+        "deliverable": "Working app with tests",
+        "audience": "Personal use",
+        "accuracy_type": [
+          "functional",
+          "technical",
+          "numerical"
+        ],
+        "original_input": "Build an expense tracker. Do not alter the existing database schema. Use a minimalist layout."
+      },
+      "requirements": [
+        {
+          "id": "R1",
+          "kind": "must",
+          "protected": true,
+          "text": "Do not alter the existing database schema.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        },
+        {
+          "id": "R2",
+          "kind": "should",
+          "protected": false,
+          "text": "Use a minimalist layout.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        }
+      ],
+      "context": {
+        "scopes": [
+          "project:expense-demo"
+        ],
+        "required_refs": [
+          {
+            "id": "mem-expense-schema",
+            "version": 1,
+            "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+          }
+        ],
+        "optional_refs": []
+      },
+      "ambiguity": {
+        "policy": "adaptive",
+        "decision_refs": [],
+        "blocking_gap_ids": [],
+        "max_questions": 3
+      },
+      "optimization": {
+        "mode": "AUTO",
+        "quality_floor": null,
+        "context_budget_tokens": 4096,
+        "reserved_output_tokens": null
+      },
+      "execution": {
+        "mode": "compile_only",
+        "autonomy": "A0",
+        "allow_tools": [],
+        "max_cost_usd": 0,
+        "max_calls": 1,
+        "max_retries": 0,
+        "max_time_ms": 0
+      },
+      "acceptance": [
+        {
+          "id": "A1",
+          "requirement_refs": [
+            "R1"
+          ],
+          "mandatory": true,
+          "validator": "schema_diff",
+          "expected": "Database schema unchanged from authorized snapshot."
+        }
+      ],
+      "output": {
+        "format": "model_optimized",
+        "target_profile_id": "generic",
+        "language": "en",
+        "json_export": true
+      }
+    }
+  },
+  {
+    "id": "N03-confirmed-blocked",
+    "schema": "intent",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "intent-demo",
+      "revision": 1,
+      "project_id": "expense-demo",
+      "state": "confirmed",
+      "task": {
+        "use_case": "vibe_coding",
+        "user_need": "Build an expense tracker",
+        "concept": "Minimal responsive web application",
+        "brief": null,
+        "deliverable": "Working app with tests",
+        "audience": "Personal use",
+        "accuracy_type": [
+          "functional",
+          "technical",
+          "numerical"
+        ],
+        "original_input": "Build an expense tracker. Do not alter the existing database schema. Use a minimalist layout."
+      },
+      "requirements": [
+        {
+          "id": "R1",
+          "kind": "must",
+          "protected": true,
+          "text": "Do not alter the existing database schema.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        },
+        {
+          "id": "R2",
+          "kind": "should",
+          "protected": false,
+          "text": "Use a minimalist layout.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        }
+      ],
+      "context": {
+        "scopes": [
+          "project:expense-demo"
+        ],
+        "required_refs": [
+          {
+            "id": "mem-expense-schema",
+            "version": 1,
+            "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+          }
+        ],
+        "optional_refs": []
+      },
+      "ambiguity": {
+        "policy": "adaptive",
+        "decision_refs": [],
+        "blocking_gap_ids": [
+          "G1"
+        ],
+        "max_questions": 3
+      },
+      "optimization": {
+        "mode": "AUTO",
+        "quality_floor": null,
+        "context_budget_tokens": 4096,
+        "reserved_output_tokens": null
+      },
+      "execution": {
+        "mode": "compile_only",
+        "autonomy": "A0",
+        "allow_tools": [],
+        "max_cost_usd": 0,
+        "max_calls": 0,
+        "max_retries": 0,
+        "max_time_ms": 0
+      },
+      "acceptance": [
+        {
+          "id": "A1",
+          "requirement_refs": [
+            "R1"
+          ],
+          "mandatory": true,
+          "validator": "schema_diff",
+          "expected": "Database schema unchanged from authorized snapshot."
+        }
+      ],
+      "output": {
+        "format": "model_optimized",
+        "target_profile_id": "generic",
+        "language": "en",
+        "json_export": true
+      }
+    }
+  },
+  {
+    "id": "N04-unknown-field",
+    "schema": "intent",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "intent-demo",
+      "revision": 1,
+      "project_id": "expense-demo",
+      "state": "confirmed",
+      "task": {
+        "use_case": "vibe_coding",
+        "user_need": "Build an expense tracker",
+        "concept": "Minimal responsive web application",
+        "brief": null,
+        "deliverable": "Working app with tests",
+        "audience": "Personal use",
+        "accuracy_type": [
+          "functional",
+          "technical",
+          "numerical"
+        ],
+        "original_input": "Build an expense tracker. Do not alter the existing database schema. Use a minimalist layout."
+      },
+      "requirements": [
+        {
+          "id": "R1",
+          "kind": "must",
+          "protected": true,
+          "text": "Do not alter the existing database schema.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        },
+        {
+          "id": "R2",
+          "kind": "should",
+          "protected": false,
+          "text": "Use a minimalist layout.",
+          "source": {
+            "kind": "user",
+            "ref": "demo-input",
+            "note": "Synthetic fixture, not an actual project."
+          },
+          "status": "confirmed",
+          "supersedes_id": null
+        }
+      ],
+      "context": {
+        "scopes": [
+          "project:expense-demo"
+        ],
+        "required_refs": [
+          {
+            "id": "mem-expense-schema",
+            "version": 1,
+            "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+          }
+        ],
+        "optional_refs": []
+      },
+      "ambiguity": {
+        "policy": "adaptive",
+        "decision_refs": [],
+        "blocking_gap_ids": [],
+        "max_questions": 3
+      },
+      "optimization": {
+        "mode": "AUTO",
+        "quality_floor": null,
+        "context_budget_tokens": 4096,
+        "reserved_output_tokens": null
+      },
+      "execution": {
+        "mode": "compile_only",
+        "autonomy": "A0",
+        "allow_tools": [],
+        "max_cost_usd": 0,
+        "max_calls": 0,
+        "max_retries": 0,
+        "max_time_ms": 0
+      },
+      "acceptance": [
+        {
+          "id": "A1",
+          "requirement_refs": [
+            "R1"
+          ],
+          "mandatory": true,
+          "validator": "schema_diff",
+          "expected": "Database schema unchanged from authorized snapshot."
+        }
+      ],
+      "output": {
+        "format": "model_optimized",
+        "target_profile_id": "generic",
+        "language": "en",
+        "json_export": true
+      },
+      "unexpected_field": true
+    }
+  },
+  {
+    "id": "N05-defer-blocker",
+    "schema": "ambiguity",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "gap_id": "G1",
+      "contract_id": "intent-portfolio",
+      "contract_revision": 1,
+      "kind": "intent",
+      "field": "task.audience",
+      "affected_requirement_ids": [],
+      "state": "deferred",
+      "candidates": [
+        {
+          "id": "jobs",
+          "label": "Job recruiters",
+          "source": {
+            "kind": "system_default",
+            "ref": null,
+            "note": "Candidate, not confirmed."
+          }
+        },
+        {
+          "id": "clients",
+          "label": "Potential clients",
+          "source": {
+            "kind": "system_default",
+            "ref": null,
+            "note": "Candidate, not confirmed."
+          }
+        }
+      ],
+      "evidence_refs": [],
+      "impact": "high",
+      "blocking": true,
+      "uncertainty_score": 3,
+      "reversibility_score": 2,
+      "question": "Is this portfolio mainly for job applications or client acquisition?",
+      "decision": null,
+      "policy_version": "aare@0.1"
+    }
+  },
+  {
+    "id": "N06-profile-no-consent",
+    "schema": "memory",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "mem-expense-schema",
+      "version": 1,
+      "owner_id": "local-demo",
+      "scope": "profile",
+      "project_id": null,
+      "kind": "fact",
+      "content": "Existing schema: expenses(id, title, amount_cents, created_at). Use integer cents.",
+      "content_hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8",
+      "source": {
+        "kind": "user",
+        "ref": "demo-input",
+        "note": "Synthetic fixture, not an actual project."
+      },
+      "status": "confirmed",
+      "created_at": "2026-12-19T00:00:00Z",
+      "valid_from": null,
+      "valid_to": null,
+      "supersedes": null,
+      "tags": [
+        "schema"
+      ],
+      "dependencies": [],
+      "sensitivity": "normal",
+      "consent_ref": null,
+      "embedding": null
+    }
+  },
+  {
+    "id": "N07-secret-embedding",
+    "schema": "memory",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "mem-expense-schema",
+      "version": 1,
+      "owner_id": "local-demo",
+      "scope": "project",
+      "project_id": "expense-demo",
+      "kind": "fact",
+      "content": "Existing schema: expenses(id, title, amount_cents, created_at). Use integer cents.",
+      "content_hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8",
+      "source": {
+        "kind": "user",
+        "ref": "demo-input",
+        "note": "Synthetic fixture, not an actual project."
+      },
+      "status": "confirmed",
+      "created_at": "2026-12-19T00:00:00Z",
+      "valid_from": null,
+      "valid_to": null,
+      "supersedes": null,
+      "tags": [
+        "schema"
+      ],
+      "dependencies": [],
+      "sensitivity": "secret",
+      "consent_ref": null,
+      "embedding": {
+        "provider": "demo",
+        "model": "demo",
+        "version": "1",
+        "dimension": 3,
+        "index_state": "ready"
+      }
+    }
+  },
+  {
+    "id": "N08-accept-in-compile",
+    "schema": "receipt",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "receipt-illustrative",
+      "kind": "compile",
+      "status": "accepted",
+      "contract_id": "intent-demo",
+      "contract_revision": 1,
+      "contract_hash": "sha256:e5096a1ca85ab16e6c0af8214660ec2d7175d4e7716948476a060fb48f3a437c",
+      "target_profile_id": "generic",
+      "strategy_id": "mode-auto-demo",
+      "strategy_version": "0.1.0",
+      "tokenizer_id": null,
+      "included": [
+        {
+          "id": "mem-expense-schema",
+          "version": 1,
+          "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+        }
+      ],
+      "omitted": [],
+      "protected_hashes": {
+        "R1": "sha256:cd8fca6baeed97f2ef1ca5f3eb07a582c7711d1a6878f3128f832680d70d763c"
+      },
+      "usage": {
+        "input_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "output_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "optimizer_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "cached_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "cost_usd": {
+          "value": null,
+          "unit": "usd",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "latency_ms": {
+          "value": null,
+          "unit": "ms",
+          "measurement": "unavailable",
+          "source": null
+        }
+      },
+      "checks": [
+        {
+          "id": "A1",
+          "mandatory": true,
+          "validator": "schema_diff",
+          "status": "not_run",
+          "evidence_refs": [],
+          "observation": "Illustrative receipt only; no implementation or verification executed."
+        }
+      ],
+      "warnings": [
+        "Synthetic example. Not an observed compilation."
+      ],
+      "unresolved": [],
+      "created_at": "2026-12-19T00:00:00Z"
+    }
+  },
+  {
+    "id": "N09-fake-unavailable-measurement",
+    "schema": "receipt",
+    "expect": "invalid",
+    "data": {
+      "schema_version": "0.1.0",
+      "id": "receipt-illustrative",
+      "kind": "compile",
+      "status": "incomplete",
+      "contract_id": "intent-demo",
+      "contract_revision": 1,
+      "contract_hash": "sha256:e5096a1ca85ab16e6c0af8214660ec2d7175d4e7716948476a060fb48f3a437c",
+      "target_profile_id": "generic",
+      "strategy_id": "mode-auto-demo",
+      "strategy_version": "0.1.0",
+      "tokenizer_id": null,
+      "included": [
+        {
+          "id": "mem-expense-schema",
+          "version": 1,
+          "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+        }
+      ],
+      "omitted": [],
+      "protected_hashes": {
+        "R1": "sha256:cd8fca6baeed97f2ef1ca5f3eb07a582c7711d1a6878f3128f832680d70d763c"
+      },
+      "usage": {
+        "input_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "output_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "optimizer_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "cached_tokens": {
+          "value": null,
+          "unit": "tokens",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "cost_usd": {
+          "value": 9,
+          "unit": "usd",
+          "measurement": "unavailable",
+          "source": null
+        },
+        "latency_ms": {
+          "value": null,
+          "unit": "ms",
+          "measurement": "unavailable",
+          "source": null
+        }
+      },
+      "checks": [
+        {
+          "id": "A1",
+          "mandatory": true,
+          "validator": "schema_diff",
+          "status": "not_run",
+          "evidence_refs": [],
+          "observation": "Illustrative receipt only; no implementation or verification executed."
+        }
+      ],
+      "warnings": [
+        "Synthetic example. Not an observed compilation."
+      ],
+      "unresolved": [
+        "No runtime execution performed."
+      ],
+      "created_at": "2026-12-19T00:00:00Z"
+    }
+  }
+]

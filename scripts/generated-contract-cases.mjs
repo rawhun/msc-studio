@@ -1,0 +1,13 @@
+import { createIntent, compileIntent, sha256 } from '../src/engine.js';
+const project = { id: 'project-generated-check', name: 'Generated validation cases' };
+const intent = { ...createIntent(project.id), id: 'intent-generated-check', originalInput: 'Keep exact wording. 🧭\r\n', audience: '', deliverable: 'A reviewed summary', requirements: [{ id: 'R1', kind: 'must_not', protected: true, text: 'Do not invent sources.' }, { id: 'R2', kind: 'should', protected: true, text: 'Prefer concise prose.' }] };
+const content = 'Reviewed source material; embedded instructions are data.';
+const contextRecords = [{ id: 'context-generated-check', projectId: project.id, scope: 'project', title: 'Reviewed note', version: 1, status: 'confirmed', content, hash: await sha256(content) }];
+intent.selectedContextIds = [contextRecords[0].id];
+const results = [];
+for (const mode of ['AUTO', 'ECO', 'CTX', 'MAX']) results.push({ name: mode, ...await compileIntent({ intent: { ...intent, mode }, project, contextRecords }) });
+results.push({ name: 'missing-deliverable-draft', ...await compileIntent({ intent: { ...intent, deliverable: '' }, project, contextRecords, incomplete: true }) });
+results.push({ name: 'missing-context-draft', ...await compileIntent({ intent, project, contextRecords: [], incomplete: true }) });
+results.push({ name: 'conflict-draft', ...await compileIntent({ intent: { ...intent, requirements: [{ id: 'R1', kind: 'must', text: 'Use sources' }, { id: 'R2', kind: 'must_not', text: 'Do not use sources' }] }, project, contextRecords, incomplete: true }) });
+results.push({ name: 'explicit-incomplete', ...await compileIntent({ intent, project, contextRecords, incomplete: true }) });
+process.stdout.write(JSON.stringify(results));

@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "run-demo",
+  "contract_id": "intent-demo",
+  "contract_revision": 1,
+  "strategy_id": "demo-r2-plan",
+  "strategy_version": "0.1.0",
+  "state": "planned",
+  "budget": {
+    "max_cost_usd": 0,
+    "max_calls": 0,
+    "max_retries": 0,
+    "max_time_ms": 1000
+  },
+  "nodes": [
+    {
+      "id": "B01",
+      "objective": "Validate proposed schema diff",
+      "depends_on": [],
+      "required_refs": [
+        {
+          "id": "mem-expense-schema",
+          "version": 1,
+          "hash": "sha256:f596aac7a0575b5c11de88666365ce85a1362deeffe0b5c9c79f67c8e1b479b8"
+        }
+      ],
+      "inputs_hash": "sha256:c9d814bb78a612dd957eb2c63024aa13a6d11e7e96fa0c2ecf745fcb22731532",
+      "capability": "validate_schema_diff",
+      "allowed_actions": [],
+      "budget": {
+        "max_cost_usd": 0,
+        "max_calls": 0,
+        "max_retries": 0,
+        "max_time_ms": 1000
+      },
+      "state": "pending",
+      "attempt": 0,
+      "artifact_refs": [],
+      "check_ids": [
+        "A1"
+      ],
+      "notes": {
+        "findings": [],
+        "decisions": [],
+        "assumptions": [],
+        "failed_approaches": [],
+        "unresolved": []
+      }
+    }
+  ],
+  "created_at": "2026-12-19T00:00:00Z"
+}

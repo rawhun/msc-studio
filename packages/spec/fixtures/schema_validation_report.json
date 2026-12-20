@@ -1,0 +1,96 @@
+{
+  "validator": "Python jsonschema Draft202012Validator with FormatChecker",
+  "scope": "Schema/fixture validation only; no app implementation or semantic behavior tested.",
+  "results": [
+    {
+      "schema": "intent",
+      "fixture": "intent.example.json",
+      "expect": "valid",
+      "actual": "valid"
+    },
+    {
+      "schema": "ambiguity",
+      "fixture": "gap.example.json",
+      "expect": "valid",
+      "actual": "valid"
+    },
+    {
+      "schema": "memory",
+      "fixture": "memory.example.json",
+      "expect": "valid",
+      "actual": "valid"
+    },
+    {
+      "schema": "strategy",
+      "fixture": "strategy.example.json",
+      "expect": "valid",
+      "actual": "valid"
+    },
+    {
+      "schema": "execution",
+      "fixture": "execution.example.json",
+      "expect": "valid",
+      "actual": "valid"
+    },
+    {
+      "schema": "receipt",
+      "fixture": "receipt.example.json",
+      "expect": "valid",
+      "actual": "valid"
+    },
+    {
+      "schema": "intent",
+      "fixture": "N01-must-unprotected",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "intent",
+      "fixture": "N02-compile-with-call",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "intent",
+      "fixture": "N03-confirmed-blocked",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "intent",
+      "fixture": "N04-unknown-field",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "ambiguity",
+      "fixture": "N05-defer-blocker",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "memory",
+      "fixture": "N06-profile-no-consent",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "memory",
+      "fixture": "N07-secret-embedding",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "receipt",
+      "fixture": "N08-accept-in-compile",
+      "expect": "invalid",
+      "actual": "invalid"
+    },
+    {
+      "schema": "receipt",
+      "fixture": "N09-fake-unavailable-measurement",
+      "expect": "invalid",
+      "actual": "invalid"
+    }
+  ]
+}
